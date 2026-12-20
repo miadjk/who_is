@@ -1,37 +1,33 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { SectionHeading } from "./SectionHeading";
+import { SectionHeading, Accent } from "./SectionHeading";
 import { FileExplorer } from "./FileExplorer";
-import { LifeOutsideCode } from "./LifeOutsideCode";
+import { Reveal } from "./Reveal";
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 sm:py-28 scroll-mt-20">
+    <section id="about" className="relative scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="About me"
-          title={
-            <>
-              A developer with a<br className="hidden sm:block" />
-              designer&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-deeppurple to-pinkpurple">eye.</span>
-            </>
-          }
-          description="Part engineer, part editorial romantic — I like systems that work beautifully and interfaces that feel personal."
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="mt-10"
-        >
-          <FileExplorer />
-        </motion.div>
-
-        <div className="mt-20">
-          <LifeOutsideCode />
+        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <SectionHeading
+            number="01"
+            eyebrow="About me"
+            title={
+              <>
+                A developer with a <Accent>designer&apos;s eye.</Accent>
+              </>
+            }
+            description="Part builder, part planner of pretty things. I like systems that work properly and interfaces that feel personal."
+          />
+          <Reveal delay={0.2} className="hidden lg:block">
+            <p className="max-w-[24ch] border-l-2 border-lavender pl-5 font-serif text-[20px] italic leading-snug text-[#4a4160] dark:text-[#d9cdf2]">
+              &ldquo;If it works but feels confusing, it isn&apos;t done yet.&rdquo;
+            </p>
+          </Reveal>
         </div>
+        <Reveal delay={0.1} className="mt-12">
+          <FileExplorer />
+        </Reveal>
       </div>
     </section>
   );

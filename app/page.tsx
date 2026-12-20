@@ -4,16 +4,18 @@ import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
+import { WhyWorkWithMe } from "@/components/WhyWorkWithMe";
+import { LifeOutsideCode } from "@/components/LifeOutsideCode";
 import { Footer } from "@/components/Footer";
 import { FlowerChatButton } from "@/components/FlowerChatButton";
+import { CustomCursor } from "@/components/CustomCursor";
 
 export default function Page() {
   return (
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-deeppurple focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-deeppurple focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
@@ -24,10 +26,12 @@ export default function Page() {
         <Services />
         <Projects />
         <Experience />
-        <Skills />
+        <WhyWorkWithMe />
+        <LifeOutsideCode />
       </main>
       <Footer />
       <FlowerChatButton />
+      <CustomCursor />
     </>
   );
 }

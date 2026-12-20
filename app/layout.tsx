@@ -1,29 +1,42 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import { Epilogue, Baskervville } from "next/font/google";
+import { Providers } from "@/components/Providers";
 import { SiteSchema } from "@/components/SiteSchema";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "600", "700"],
+const epilogue = Epilogue({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-epilogue",
+  display: "swap",
 });
 
+const baskervville = Baskervville({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-baskervville",
+  display: "swap",
+});
+
+const description =
+  "Camille B. Atibagos — a website developer from Mati City, Philippines. I build websites, school systems, and Progressive Web Apps that are easy to use and nice to look at.";
+
 export const metadata: Metadata = {
-  title: "Camille B. Atibagos — Website Developer & UI/UX Designer",
-  description:
-    "Personal portfolio of Camille B. Atibagos. I build functional, thoughtful, and user-centered digital experiences — from school systems and research platforms to modern web applications.",
+  title: "Camille B. Atibagos — Website Developer",
+  description,
+  openGraph: {
+    title: "Camille B. Atibagos — Website Developer",
+    description,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={jetbrainsMono.variable}>
+    <html lang="en" suppressHydrationWarning className={`${epilogue.variable} ${baskervville.variable}`}>
+      <body>
         <SiteSchema />
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          {children}
-        </ThemeProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

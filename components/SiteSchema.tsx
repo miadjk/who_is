@@ -9,9 +9,9 @@ export function SiteSchema() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Camille B. Atibagos",
-    jobTitle: "Website Developer & UI/UX Designer",
+    jobTitle: "Website Developer",
     description:
-      "Website Developer and UI/UX Designer building functional, thoughtful, and user-centered digital experiences — from school systems and research platforms to modern web applications.",
+      "Website developer and UI/UX designer from Mati City, Philippines, building websites, school systems, and Progressive Web Apps.",
     email: contact.email,
     address: {
       "@type": "PostalAddress",
@@ -19,7 +19,7 @@ export function SiteSchema() {
       addressRegion: "Davao Oriental",
       addressCountry: "PH",
     },
-    sameAs: [contact.facebook, contact.indeed],
+    sameAs: [contact.github, contact.facebook, contact.indeed],
     knowsAbout: skills,
   };
 

@@ -6,31 +6,26 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Why me", href: "#why-me" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [active, setActive] = useState("");
 
-  // Mobile menu: programmatic scroll. The previous anchor-based mobile links
-  // (<a href="#...">) combined with setOpen(false) in the same click tore down
-  // the AnimatePresence subtree containing the clicked link before the browser
-  // could resolve the anchor jump, so taps often scrolled nowhere. Buttons +
-  // scrollIntoView target sections that never unmount, so navigation always lands.
+  // Mobile menu uses buttons + scrollIntoView: closing the animated menu in the
+  // same click as an anchor jump used to cancel the jump.
   const handleMobileNav = (label: string, sectionId: string) => {
     setActive(label);
     setOpen(false);
     requestAnimationFrame(() => {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   };
 
@@ -42,20 +37,25 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            const id = e.target.id;
-            const match = links.find((l) => l.href === `#${id}`);
-            if (match) setActive(match.label);
+            const match = links.find((l) => l.href === `#${e.target.id}`);
+            setActive(match ? match.label : "");
           }
         });
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    links.forEach((l) => {
-      const el = document.querySelector(l.href);
+    ["home", ...links.map((l) => l.href.slice(1)), "life"].forEach((id) => {
+      const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
@@ -63,29 +63,30 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#FFFCFE]/85 dark:bg-[#140f22]/80 backdrop-blur-xl border-b border-deeppurple/10 shadow-[0_8px_30px_-18px_rgba(136,102,222,0.4)]"
-          : "bg-transparent border-b border-transparent"
+          ? "border-b border-deeppurple/10 bg-cream/80 backdrop-blur-xl dark:bg-darkbg/80"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav
-        aria-label="Primary"
-        className="mx-auto max-w-6xl px-5 sm:px-8 h-[68px] flex items-center justify-between gap-4"
-      >
-        <a href="#home" className="font-heading text-xl tracking-tight">
-          CAMILLE<span className="text-deeppurple dark:text-lavender">.</span>
+      <nav aria-label="Primary" className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="#home" className="group flex items-baseline gap-0.5 text-[19px] font-bold tracking-[-0.03em]">
+          camille
+          <span className="font-serif text-[22px] font-normal italic text-pinkpurple transition-transform duration-300 group-hover:rotate-12">
+            .
+          </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-7 text-[15px]">
+        <div className="hidden items-center gap-6 text-[14px] md:flex lg:gap-8">
           {links.map((l) => (
             <a
               key={l.label}
               href={l.href}
               onClick={() => setActive(l.label)}
-              className={`link-underline transition-colors hover:text-deeppurple dark:hover:text-lavender ${
+              aria-current={active === l.label ? "true" : undefined}
+              className={`link-underline transition-colors duration-300 hover:text-deeppurple dark:hover:text-lavender ${
                 active === l.label
-                  ? "active text-deeppurple dark:text-lavender font-semibold"
+                  ? "active font-semibold text-deeppurple dark:text-lavender"
                   : "text-[#3d3454] dark:text-[#d9cdf2]"
               }`}
             >
@@ -97,9 +98,10 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
-            className="md:hidden h-10 w-10 grid place-items-center rounded-full border border-deeppurple/25"
+            className="grid h-10 w-10 place-items-center rounded-full border border-deeppurple/20 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -110,27 +112,29 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-[#FFFCFE]/95 dark:bg-[#1a1330]/95 backdrop-blur-xl border-b border-deeppurple/10"
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-b border-deeppurple/10 bg-cream/95 backdrop-blur-xl dark:bg-[#1a1330]/95 md:hidden"
           >
-            <div className="px-6 py-4 flex flex-col gap-1">
+            <div className="flex flex-col gap-1 px-5 py-4">
               {links.map((l, i) => (
                 <motion.button
                   key={l.label}
                   type="button"
-                  initial={{ x: -12, opacity: 0 }}
+                  initial={{ x: -10, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.04 }}
                   onClick={() => handleMobileNav(l.label, l.href.slice(1))}
-                  className={`w-full text-left py-3 px-3 rounded-xl text-[16px] transition-colors ${
+                  className={`flex w-full items-baseline gap-3 rounded-xl px-3 py-3 text-left text-[17px] transition-colors ${
                     active === l.label
-                      ? "bg-lavender/40 dark:bg-deeppurple/30 text-deeppurple dark:text-lavender font-semibold"
-                      : "hover:bg-lavender/25 dark:hover:bg-white/5"
+                      ? "bg-blush font-semibold text-deeppurple dark:bg-deeppurple/30 dark:text-lavender"
+                      : "hover:bg-blush/70 dark:hover:bg-white/5"
                   }`}
                 >
+                  <span className="font-serif text-[14px] italic text-pinkpurple">0{i + 1}</span>
                   {l.label}
                 </motion.button>
               ))}

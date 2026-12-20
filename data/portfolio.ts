@@ -27,6 +27,8 @@ export const contact = {
   facebookLabel: "Facebook",
   indeed: "https://profile.indeed.com/?hl=en_PH&co=PH&from=gnav-homepage",
   indeedLabel: "Indeed",
+  github: "https://github.com/miadjk",
+  githubLabel: "GitHub",
 } as const;
 
 export const projects: Project[] = [
@@ -41,7 +43,7 @@ export const projects: Project[] = [
     tags: ["Supabase", "PWA", "Reports"],
     accent: "#8866DE",
     year: "2026",
-    image: "/images/projects/sram.png",
+    image: "/images/projects/sram.webp",
   },
   {
     id: "itag-prop",
@@ -54,7 +56,7 @@ export const projects: Project[] = [
     tags: ["QR", "Inventory", "PWA"],
     accent: "#DD68E3",
     year: "2026",
-    image: "/images/projects/itag.png",
+    image: "/images/projects/itag.webp",
   },
   {
     id: "dsr-hub",
@@ -67,7 +69,7 @@ export const projects: Project[] = [
     tags: ["Wellness", "Students", "Web App"],
     accent: "#7aa8ff",
     year: "2025",
-    image: "/images/projects/dorsurhub.png",
+    image: "/images/projects/dorsurhub.webp",
     url: "https://dorsusrhub.unaux.com/index",
   },
   {
@@ -81,43 +83,152 @@ export const projects: Project[] = [
     tags: ["Rental", "Prototype", "Management"],
     accent: "#58B09C",
     year: "2026",
-    image: "/images/projects/rental.jpg",
+    image: "/images/projects/rental.webp",
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
     year: "2026",
-    role: "FULL-STACK WEB DEVELOPMENT",
+    role: "Freelance website developer",
     description:
-      "Developed web-based systems for school, academic, research, and client projects.",
-    tools: ["Next.js", "React", "Tailwind CSS"],
+      "Built commission-based Progressive Web Apps for schools and clients, including SRAM (report assignment, submission & monitoring) and iTAG-PROP (QR-based inventory and property tracking).",
+    tools: ["Next.js", "React", "Tailwind CSS", "Supabase", "PWA"],
   },
   {
     year: "2025",
-    role: "ACADEMIC / RESEARCH PROJECTS",
+    role: "Academic & research projects",
     description:
       "Built management and analytics systems for academic and research use.",
     tools: ["PHP", "MySQL", "HTML", "CSS"],
   },
   {
     year: "2025",
-    role: "DSR HUB",
+    role: "DSR HUB — DOrSU Stress Relief Hub",
     description:
-      "Built the DOrSU Stress Relief Hub — a safe space for student wellness.",
+      "Built a student wellness website: a safe space with resources and tools for managing stress.",
     tools: ["Next.js", "Tailwind CSS", "API"],
   },
 ];
 
-export const skills = [
-  "Next.js",
-  "Tailwind CSS",
-  "Supabase",
-  "GitHub",
-  "MySQL",
+export interface ServiceGroup {
+  id: string;
+  title: string;
+  kicker: string;
+  description: string;
+  items: string[];
+}
+
+/** What clients can hire me for — development first, creative work second. */
+export const services: ServiceGroup[] = [
+  {
+    id: "websites",
+    kicker: "Build",
+    title: "Websites",
+    description:
+      "Portfolio, business, and school websites that load quickly, read well on phones, and are easy to keep up to date.",
+    items: ["Portfolio websites", "Business websites", "School websites"],
+  },
+  {
+    id: "systems",
+    kicker: "Build",
+    title: "Web systems & PWAs",
+    description:
+      "Tools that make day-to-day work easier: records, reports, and inventory, with proper logins and saved data. They can be installed like an app on phones and laptops.",
+    items: ["Management systems", "Research systems", "Progressive Web Apps"],
+  },
+  {
+    id: "design",
+    kicker: "Design",
+    title: "UI design & visuals",
+    description:
+      "I plan how a screen should look and feel before I build it. I also make visuals for presentations and social media.",
+    items: ["UI/UX design", "Presentation design", "Social media graphics", "Basic video editing"],
+  },
 ];
 
-export const lifeImages = Array.from({ length: 7 }, (_, i) => ({
-  src: `/images/life/life-${String(i + 1).padStart(2, "0")}.jpg`,
-  alt: `Life outside code — photo ${i + 1} of 7`,
-}));
+/** Smaller, non-development work I also take on. */
+export const sideServices = {
+  title: "Academic support",
+  description: "Careful, original academic writing and basic editing — formatted, cited, and on time.",
+  items: ["Academic writing", "Basic editing"],
+};
+
+export const toolbox: { label: string; tools: string[] }[] = [
+  {
+    label: "Frontend",
+    tools: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  { label: "Backend & data", tools: ["Supabase", "PHP", "MySQL"] },
+  { label: "Workflow", tools: ["Git & GitHub", "PWA", "Figma", "AI-assisted development"] },
+];
+
+/** Flat list (used for structured data). */
+export const skills = toolbox.flatMap((g) => g.tools);
+
+export interface Quality {
+  title: string;
+  text: string;
+  icon: "chat" | "check" | "clock" | "ear" | "puzzle" | "handshake" | "search" | "sprout";
+}
+
+export const qualities: Quality[] = [
+  {
+    title: "Good communication",
+    icon: "chat",
+    text: "I'll keep you in the loop. Expectations, updates, and concerns get talked about early, so nothing turns into a surprise later.",
+  },
+  {
+    title: "Reliable & accountable",
+    icon: "check",
+    text: "If I say I'll do something, I do it. And if something goes wrong on my end, I own it and fix it.",
+  },
+  {
+    title: "Proactive, not a procrastinator",
+    icon: "clock",
+    text: "I plan my time and start early. Important tasks don't get left for the night before the deadline.",
+  },
+  {
+    title: "Open to feedback",
+    icon: "ear",
+    text: "Tell me what isn't working. I'd rather listen, adjust, and get it right than defend a first draft.",
+  },
+  {
+    title: "Problem solver",
+    icon: "puzzle",
+    text: "When something breaks, I don't give up on it. I read, research, test, and keep going until there's a practical fix.",
+  },
+  {
+    title: "Negotiation & collaboration",
+    icon: "handshake",
+    text: "I'm comfortable talking through requirements, timelines, and what's realistic, so we land on an agreement that works for both of us.",
+  },
+  {
+    title: "Detail-oriented",
+    icon: "search",
+    text: "I notice the small things: a button that's slightly off, a confusing form, a step that could be smoother.",
+  },
+  {
+    title: "Willing to learn",
+    icon: "sprout",
+    text: "I'm always picking up something new — a framework, a tool, or simply a better way to do what I already do.",
+  },
+];
+
+export interface LifePhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  /** natural orientation, used for the polaroid shape */
+  shape: "portrait" | "landscape";
+}
+
+export const lifePhotos: LifePhoto[] = [
+  { src: "/images/life/life-01.jpg", alt: "Camille sitting on a rock by a forest river", caption: "by the river", shape: "landscape" },
+  { src: "/images/life/life-02.jpg", alt: "Camille on stage in a long blue gown", caption: "on stage", shape: "portrait" },
+  { src: "/images/life/life-03.jpg", alt: "Silhouette against a sunset over the sea", caption: "sunsets by the sea", shape: "landscape" },
+  { src: "/images/life/life-04.jpg", alt: "Camille leaning on a wooden railing at night under string lights", caption: "night walks", shape: "portrait" },
+  { src: "/images/life/life-05.jpg", alt: "Camille holding a cue beside a billiards table", caption: "a round of billiards", shape: "portrait" },
+  { src: "/images/life/life-06.jpg", alt: "Camille stirring a drink at a café", caption: "coffee first", shape: "portrait" },
+  { src: "/images/life/life-07.jpg", alt: "Smiling selfie of Camille at the beach", caption: "beach days", shape: "landscape" },
+];
