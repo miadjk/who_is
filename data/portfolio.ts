@@ -7,10 +7,13 @@ export interface Project {
   description: string;
   tags: string[];
   accent: string;
-  year: string;
+  /** Omit when unknown — no year badge is shown. */
+  year?: string;
   image: string;
   /** Public demo link. Omit for private projects — no link is rendered. */
   url?: string;
+  /** Ready-made template that can be customized for a client. */
+  customizable?: boolean;
 }
 
 export interface ExperienceItem {
@@ -84,6 +87,46 @@ export const projects: Project[] = [
     accent: "#58B09C",
     year: "2026",
     image: "/images/projects/rental.webp",
+  },
+  {
+    id: "paluwagan",
+    number: "05",
+    name: "Shaira's Paluwagan",
+    title: "Paluwagan & Benta Slot Management",
+    category: "Financial Management",
+    description:
+      "A commissioned business website for managing a paluwagan and benta slots. The admin signs in to keep everything organized, while members and buyers don't need an account.",
+    tags: ["Finance", "Admin Dashboard", "Commissioned"],
+    accent: "#2D6CB5",
+    image: "/images/projects/paluwagan.webp",
+  },
+  {
+    id: "botik",
+    number: "06",
+    name: "Aura Style Co.",
+    title: "Boutique Catalog",
+    category: "Online Catalog",
+    description:
+      "A catalog website for a boutique where shoppers can browse new arrivals, dresses, tops, collections, and a lookbook from their phone or laptop.",
+    tags: ["Catalog", "Boutique", "Responsive"],
+    accent: "#D9739A",
+    image: "/images/projects/botik.webp",
+    url: "https://botik-beta.vercel.app/",
+    customizable: true,
+  },
+  {
+    id: "halfmoon",
+    number: "07",
+    name: "Halfmoon Coffee Co.",
+    title: "Coffee Shop Catalog",
+    category: "Website Concept",
+    description:
+      "A website concept for a specialty coffee and bakery shop, with a browsable menu, a photo gallery, and a visit-us section.",
+    tags: ["Catalog", "Coffee Shop", "Demo"],
+    accent: "#A0703F",
+    image: "/images/projects/halfmoon.webp",
+    url: "https://halfmoon-coffee-demo.vercel.app/",
+    customizable: true,
   },
 ];
 
